@@ -93,8 +93,9 @@ Documentation
 -------------
 
 Valkyrja documentation is baked into the framework repository so you can browse
-it offline. For framework-level questions about Valkyrja itself, see the
-[Valkyrja framework repository][framework url].
+it offline. Read the Valkyrja documentation online at
+[docs.valkyrja.io][docs site url]. For framework-level questions about Valkyrja
+itself, see the [Valkyrja framework repository][framework url].
 
 Versioning and Release Process
 ------------------------------
@@ -142,6 +143,7 @@ Sindri is open-source software licensed under the [MIT license][MIT license url]
 See [`LICENSE.md`](./LICENSE.md).
 
 [Valkyrja url]: https://valkyrja.io
+[docs site url]: https://docs.valkyrja.io
 [github sindri]: https://github.com/valkyrjaio/sindri-go
 [framework url]: https://github.com/valkyrjaio/valkyrja-go
 [ports url]: https://github.com/valkyrjaio/architecture/blob/26.x/PORTS.md

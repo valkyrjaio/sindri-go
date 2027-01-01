@@ -44,6 +44,10 @@ PACKAGE_IDENTIFIER := $(shell sed -n "s/^IDENTIFIER='\\(.*\\)'$$/\\1/p" .github/
 # build). Override only for a local spot check: `make coverage COVERAGE_FLOOR=90`.
 COVERAGE_FLOOR ?= 100
 
+# A `fixtures` package is test support with no test of its own, so Go reports 0% for
+# it. The profile drops each package whose path holds this fragment.
+COVERAGE_EXCLUDE ?= /fixtures/
+
 .DEFAULT_GOAL := ci
 
 .PHONY: ci
@@ -96,6 +100,9 @@ test: ## Run tests with the race detector
 .PHONY: coverage
 coverage: ## Run tests with coverage and fail below COVERAGE_FLOOR
 	go test -race -covermode=atomic -coverprofile=coverage.out ./...
+# `index` reads COVERAGE_EXCLUDE as plain text, not as a regex.
+	@awk -v exclude='$(COVERAGE_EXCLUDE)' 'index($$0, exclude) == 0' coverage.out > coverage.out.filtered \
+		&& mv coverage.out.filtered coverage.out
 	go tool cover -func=coverage.out
 # `go tool cover` only reports and always exits 0, so without this the profile was
 # generated and then ignored — a run at 55% passed exactly like one at 100%.

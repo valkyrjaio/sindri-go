@@ -100,8 +100,7 @@ test: ## Run tests with the race detector
 .PHONY: coverage
 coverage: ## Run tests with coverage and fail below COVERAGE_FLOOR
 	go test -race -covermode=atomic -coverprofile=coverage.out ./...
-# `index` rather than a regex, because COVERAGE_EXCLUDE holds a slash, and `awk` ends a
-# regex at a slash.
+# `index` reads COVERAGE_EXCLUDE as plain text, not as a regex.
 	@awk -v exclude='$(COVERAGE_EXCLUDE)' 'index($$0, exclude) == 0' coverage.out > coverage.out.filtered \
 		&& mv coverage.out.filtered coverage.out
 	go tool cover -func=coverage.out
